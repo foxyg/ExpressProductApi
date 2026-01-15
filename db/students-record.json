@@ -1,0 +1,95 @@
+
+[
+  {
+    "name": "Adebayo Johnson",
+    "email": "adebayo.johnson@test.com",
+    "phone": "08031234501",
+    "dob": "2001-03-14",
+    "gender": "Male",
+    "homeAddress": "Ikeja, Lagos",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Blessing Okorie",
+    "email": "blessing.okorie@test.com",
+    "phone": "08041234502",
+    "dob": "2002-07-21",
+    "gender": "Female",
+    "homeAddress": "Owerri, Imo",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Samuel Adekunle",
+    "email": "samuel.adekunle@test.com",
+    "phone": "08051234503",
+    "dob": "2000-11-09",
+    "gender": "Male",
+    "homeAddress": "Akure, Ondo",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Fatima Bello",
+    "email": "fatima.bello@test.com",
+    "phone": "08061234504",
+    "dob": "2001-01-18",
+    "gender": "Female",
+    "homeAddress": "Ilorin, Kwara",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Ibrahim Sadiq",
+    "email": "ibrahim.sadiq@test.com",
+    "phone": "08071234505",
+    "dob": "1999-06-30",
+    "gender": "Male",
+    "homeAddress": "Zaria, Kaduna",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Grace Williams",
+    "email": "grace.williams@test.com",
+    "phone": "08081234506",
+    "dob": "2002-04-12",
+    "gender": "Female",
+    "homeAddress": "Lekki, Lagos",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Daniel Okafor",
+    "email": "daniel.okafor@test.com",
+    "phone": "08091234507",
+    "dob": "2000-09-25",
+    "gender": "Male",
+    "homeAddress": "Awka, Anambra",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Aisha Musa",
+    "email": "aisha.musa@test.com",
+    "phone": "08101234508",
+    "dob": "2001-12-03",
+    "gender": "Female",
+    "homeAddress": "Minna, Niger",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Tunde Ogunleye",
+    "email": "tunde.ogunleye@test.com",
+    "phone": "08111234509",
+    "dob": "1998-05-17",
+    "gender": "Male",
+    "homeAddress": "Abeokuta, Ogun",
+    "course": "Backend Development"
+  },
+  {
+    "name": "Esther Ajayi",
+    "email": "esther.ajayi@test.com",
+    "phone": "08121234510",
+    "dob": "2002-02-08",
+    "gender": "Female",
+    "homeAddress": "Ogbomosho, Oyo",
+    "course": "Backend Development"
+  }
+]
+
+
