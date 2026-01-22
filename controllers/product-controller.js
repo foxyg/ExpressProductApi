@@ -1,14 +1,21 @@
-const products = require('../db/Products');
+const Product = require('../models/Product');
+const { uploadToCloudinary } = require('../helpers/cloudinaryHelper');
+const fs = require('fs')
 
-const home = async(req, res) => {
+const home = async (req, res) => {
     res.send("Welcome to the home page");
 }
 
 //get all the products
-const getAllProducts = async(req, res) =>{
-    try{
-        res.json(products);
-    }catch(e){
+const getAllProducts = async (req, res) => {
+    try {
+        const getAllProducts = await Product.find({})
+
+        res.status(200).json({
+            success: true,
+            data: getAllProducts
+        });
+    } catch (e) {
         console.log(e, "")
         res.status(500).json({
             success: false,
@@ -19,13 +26,13 @@ const getAllProducts = async(req, res) =>{
 
 
 //get single product by Id
-const getProductById = async(req, res) => {
-    try{
-        const productId = parseInt(req.params.id)
+const getProductById = async (req, res) => {
+    try {
+        const productId = req.params.id
 
-        const singleProduct = await products.find(product => product.id === productId);
+        const singleProduct = await Product.findById(productId);
 
-        if(!singleProduct){
+        if (!singleProduct) {
             res.status(404).json({
                 success: false,
                 message: "Cannot find product with the specified id"
@@ -36,33 +43,62 @@ const getProductById = async(req, res) => {
             success: true,
             data: singleProduct
         });
-    }catch(e){
+    } catch (e) {
         console.log(e, "")
         res.status(500).json({
             success: false,
             message: "Something went wrong"
         })
     }
-    
+
 }
 
 //create a product
-const createProduct = async(req, res) => {
-    try{
-        const newProduct = {
-            id: Math.floor(Math.random() * 100),
-            label: `Product ${Math.floor(Math.random() * 100)}`
+const createProduct = async (req, res) => {
+    try {
+        const { name, category, price, inStock } = req.body;
+
+        //check if product already exists in the database
+        const checkExistingProduct = await Product.findOne({ name });
+
+        if (checkExistingProduct) {
+            res.status(401).json({
+                success: false,
+                message: "Product with the specified name already exist"
+            })
         }
-        // const newProductFormData = req.body
-        await products.push(newProduct)
+
+        //check if the file is missing
+        if (!req.file) {
+            return res.status(400).json({
+                success: false,
+                message: 'File is required. Please add an image'
+            })
+        }
+        //upload to cloudinary
+        const { ImageUrl, publicId } = await uploadToCloudinary(req.file.path)
+
+        const createNewProduct = new Product({
+            name,
+            category,
+            price,
+            inStock,
+            ImageUrl,
+            publicId
+        })
+
+        await createNewProduct.save();
+
+        //delete the file from local storage
+        fs.unlinkSync(req.file.path)
 
         res.status(200).json({
             success: true,
             message: 'New product added successfully',
-            data: newProduct
+            data: createNewProduct
         })
 
-    }catch(e){
+    } catch (e) {
         console.log(e, "")
         res.status(500).json({
             success: false,
@@ -72,33 +108,28 @@ const createProduct = async(req, res) => {
 }
 
 //update a product
-const updateProduct = async(req, res) =>{
-    try{
-        const productId = parseInt(req.params.id)
-        const { label } = req.body
+const updateProduct = async (req, res) => {
+    try {
+        const productId = req.params.id
+        const updateProductFormData = req.body;
+        const updatedProduct = await Product.findByIdAndUpdate(productId, updateProductFormData, {
+            new: true
+        })
 
-        const index = products.findIndex(u => u.id === productId)
-        //console.log(findCurrentProduct);
-
-        if(index === -1){
+        if (!updatedProduct) {
             res.status(404).json({
                 success: false,
                 message: "Product not found"
             })
         }
 
-        products[index] = {
-            ...products[index],
-            label
-        }
-        
         res.status(200).json({
-            success:true,
+            success: true,
             message: `Product with ID ${req.params.id} updated successfully`,
-            data: products[index]
+            data: updatedProduct
         })
 
-    }catch(e){
+    } catch (e) {
         console.log(e, "")
         res.status(500).json({
             success: false,
@@ -108,26 +139,25 @@ const updateProduct = async(req, res) =>{
 }
 
 //delete a product
-const deleteProduct = async(req, res) => {
-    try{
-        const productId = parseInt(req.params.id)
-        const findIndex = products.findIndex(product=>product.id===productId);
+const deleteProduct = async (req, res) => {
+    try {
+        const getCurrentProductId = req.params.id
+        const deleteProduct = await Product.findByIdAndDelete(getCurrentProductId);
 
-        if(findIndex !== -1){
-            const deletedProduct = products.splice(findIndex, 1)
+        if (deleteProduct) {
             res.status(200).json({
                 success: true,
                 message: "Product deleted successfully",
-                data: deletedProduct[0]
+                data: deleteProduct
             })
-        }else{
+        } else {
             res.status(404).json({
                 success: false,
                 message: "Product not found",
             })
         }
 
-    }catch(e){
+    } catch (e) {
         console.log(e, "")
         res.status(500).json({
             success: false,
@@ -137,10 +167,10 @@ const deleteProduct = async(req, res) => {
 }
 
 module.exports = {
-    home, 
-    getAllProducts, 
-    getProductById, 
-    createProduct, 
-    updateProduct, 
+    home,
+    getAllProducts,
+    getProductById,
+    createProduct,
+    updateProduct,
     deleteProduct
 }
